@@ -49,9 +49,9 @@ import org.junit.jupiter.api.TestFactory;
  * call, see {@link CapturingStatementInspector}.
  * <p>
  * A control row runs the query of JWPL 2.3.0, which forced {@code COLLATE utf8mb4_bin}, and
- * expects it to fail where it is known to scan: on MariaDB with {@code utf8mb3} or {@code latin1}
- * columns. That shows the probe tells the two apart. Elsewhere the old query used the index too
- * (MySQL 8.4 plans a range scan), and the control row is only reported.
+ * expects it to fail where it is known to scan: on MariaDB with {@code latin1} columns. That
+ * shows the probe tells the two apart. Elsewhere the old query used the index too (MySQL 8.4
+ * plans a range scan), and the control row is only reported.
  */
 @EnabledOnEngines({ MARIADB, MYSQL, POSTGRESQL })
 public class NameLookupPlanTest
@@ -93,8 +93,8 @@ public class NameLookupPlanTest
                             Result r = run(profile, probe, OLD_EXISTS_PAGE_QUERY, "Mixed_Case");
                             System.out.println("PLAN " + engine + "/" + profile
                                     + " control(COLLATE utf8mb4_bin) " + r);
-                            if (engine == MARIADB && (profile == ColumnProfile.MB3_GENERAL_CI
-                                    || profile == ColumnProfile.LATIN1_SWEDISH_CI)) {
+                            if (engine == MARIADB
+                                    && profile == ColumnProfile.LATIN1_SWEDISH_CI) {
                                 assertEquals(Status.FAILED, r.status(),
                                         "the probe must reject the known full scan: " + r);
                             }

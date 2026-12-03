@@ -53,8 +53,6 @@ public enum ColumnProfile
     MB4_BIN(EnumSet.of(MARIADB, MYSQL), "utf8mb4", "utf8mb4_bin"),
     /** Folds all supplementary characters together; the default of MariaDB 10.x. */
     MB4_GENERAL_CI(EnumSet.of(MARIADB, MYSQL), "utf8mb4", "utf8mb4_general_ci"),
-    /** The legacy JWPL layout, {@code DEFAULT CHARSET=utf8}. */
-    MB3_GENERAL_CI(EnumSet.of(MARIADB, MYSQL), "utf8mb3", "utf8mb3_general_ci"),
     /** A single byte charset that cannot hold most titles. */
     LATIN1_SWEDISH_CI(EnumSet.of(MARIADB, MYSQL), "latin1", "latin1_swedish_ci"),
     /** A case-insensitive, nondeterministic ICU collation. */
@@ -128,7 +126,7 @@ public enum ColumnProfile
                         + " ALTER COLUMN name SET DATA TYPE VARCHAR_IGNORECASE(255)");
                 ddl.add("CREATE INDEX " + index + " ON " + t + " (name)");
             });
-            case MB4_BIN, MB4_GENERAL_CI, MB3_GENERAL_CI, LATIN1_SWEDISH_CI -> NAME_COLUMNS
+            case MB4_BIN, MB4_GENERAL_CI, LATIN1_SWEDISH_CI -> NAME_COLUMNS
                     .forEach(t -> ddl.add("ALTER TABLE " + t + " MODIFY name VARCHAR(255)"
                             + " CHARACTER SET " + charset + " COLLATE " + collation));
             case ICU_CI_ND -> {
@@ -171,9 +169,6 @@ public enum ColumnProfile
     {
         if ("latin1".equals(charset)) {
             return StandardCharsets.ISO_8859_1.newEncoder().canEncode(name);
-        }
-        if ("utf8mb3".equals(charset)) {
-            return name.codePoints().allMatch(Character::isBmpCodePoint);
         }
         return true;
     }

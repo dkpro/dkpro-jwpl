@@ -80,8 +80,8 @@ public class Wikipedia
      * The MySQL and MariaDB error codes for comparing strings whose collations cannot be
      * reconciled: {@code ER_CANT_AGGREGATE_2COLLATIONS}, {@code ER_CANT_AGGREGATE_3COLLATIONS} and
      * {@code ER_CANT_AGGREGATE_NCOLLATIONS}. A comparison of a column with a parameter fails this
-     * way when the column charset, e.g. {@code utf8mb3} or {@code latin1}, cannot represent a
-     * character of the parameter.
+     * way when the column charset, e.g. {@code latin1}, cannot represent a character of the
+     * parameter.
      */
     private static final Set<Integer> COLLATION_MISMATCH_ERRORS = Set.of(1267, 1270, 1271);
 
