@@ -8,6 +8,12 @@
 #
 # Possible status: "stable", "unstable"
 
+- version: 2.3.1
+  date: 2026-12-03
+  status: stable
+  groupId: org.dkpro.jwpl
+  artifactId: dkpro-jwpl
+
 - version: 2.3.0
   date: 2026-09-25
   status: stable
@@ -44,7 +50,7 @@
   groupId: org.dkpro.jwpl
   artifactId: dkpro-jwpl
 
-- version: 2.3.1-SNAPSHOT
+- version: 2.3.2-SNAPSHOT
   date: unknown
   status: unstable
   groupId: org.dkpro.jwpl
