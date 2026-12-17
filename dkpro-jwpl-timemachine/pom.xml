@@ -173,8 +173,12 @@
         <artifactId>maven-failsafe-plugin</artifactId>
         <version>${maven.failsafe.plugin}</version>
         <configuration>
-          <!-- Needs to be '0' here to allow logger output from the JAR process to be redirected correctly -->
-          <forkCount>0</forkCount>
+          <!--
+            The JAR process inherits stdout from the forked test JVM. Surefire must therefore talk to
+            the fork via TCP, otherwise the logger output of the JAR corrupts the default channel.
+          -->
+          <forkCount>1</forkCount>
+          <forkNode implementation="org.apache.maven.plugin.surefire.extensions.SurefireForkNodeFactory"/>
           <argLine>-Xms256m -Xmx384m -Dfile.encoding=UTF-8</argLine>
           <includes>
             **/*E2ETest.java
